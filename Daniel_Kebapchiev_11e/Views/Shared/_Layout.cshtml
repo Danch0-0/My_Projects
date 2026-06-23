@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Забележителности на България</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-green: #00966E;
+            --bg-red:   #D62612;
+            --bg-white: #FFFFFF;
+        }
+
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+
+        /* Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--bg-green) 0%, #007a58 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .navbar-custom .navbar-brand { color: #fff !important; font-size: 1.4rem; font-weight: 700; }
+        .navbar-custom .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; }
+        .navbar-custom .nav-link:hover { color: #fff !important; }
+        .navbar-custom .nav-link.active { color: #fff !important; border-bottom: 2px solid #fff; }
+
+        /* Flag stripe */
+        .flag-stripe {
+            height: 4px;
+            background: linear-gradient(to right,
+                var(--bg-white) 33.3%,
+                var(--bg-green) 33.3%, var(--bg-green) 66.6%,
+                var(--bg-red) 66.6%);
+        }
+
+        /* Cards */
+        .card-attraction {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .card-attraction:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .card-attraction .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Buttons */
+        .btn-primary { background-color: var(--bg-green); border-color: var(--bg-green); }
+        .btn-primary:hover { background-color: #007a58; border-color: #007a58; }
+        .btn-danger { background-color: var(--bg-red); border-color: var(--bg-red); }
+
+        /* Stars */
+        .stars { color: #ffc107; }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #adb5bd;
+        }
+        footer a { color: #adb5bd; text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        /* Page header */
+        .page-header {
+            background: linear-gradient(135deg, var(--bg-green) 0%, #007a58 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="flag-stripe"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-geo-alt-fill me-2"></i>България
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           href="/">
+                            <i class="bi bi-house me-1"></i>Начало
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Attraction" ? "active" : "")"
+                           href="/Attraction">
+                            <i class="bi bi-binoculars me-1"></i>Забележителности
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "City" ? "active" : "")"
+                           href="/City">
+                            <i class="bi bi-buildings me-1"></i>Градове
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">
+                <i class="bi bi-geo-alt-fill text-success me-1"></i>
+                <strong class="text-white">Забележителности на България</strong>
+            </p>
+            <p class="small mb-0">Проект на Daniel Kebapchiev – 11e клас &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
